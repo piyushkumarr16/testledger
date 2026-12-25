@@ -65,7 +65,7 @@ class Thresholds(BaseModel):
 
 
 class LayerRules(BaseModel):
-    """Regex-free glob/substring rules that map test ids or paths to pyramid layers."""
+    """Token and directory rules that map test ids or paths to pyramid layers."""
 
     unit: list[str] = Field(default_factory=lambda: ["unit", "/test/", "Test."])
     service: list[str] = Field(default_factory=lambda: ["api", "service", "integration", "contract"])
