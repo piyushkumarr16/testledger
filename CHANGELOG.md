@@ -10,6 +10,7 @@ All notable changes to this project are documented here. Format: [Keep a Changel
 - New look for `dashboard.html` and `memo.html`, with a Light / Dark / Auto theme switch (Auto follows the OS setting; the choice is remembered in the browser). The dashboard adds a verdict mix bar whose chips filter the table, a test count, a sticky table header and keyboard-expandable rows. The memo prints in the light theme.
 
 ### Fixed
+- Layer rules match whole tokens, so `required` and `capital` no longer cause false UI or service matches. The default `Test.` rule now recognises pytest IDs such as `test_required_argument` (#77).
 - `pr-comment` prints one line instead of an empty table when there are no write-offs (#73).
 - `pr-comment` shows cents for amounts under $100 and never prints `$-0` (#73).
 - `analyze` reports misspelled, missing or invalid CI source settings before fetching runs (#61).
