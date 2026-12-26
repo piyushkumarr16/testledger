@@ -5,12 +5,12 @@ All notable changes to this project are documented here. Format: [Keep a Changel
 ## [Unreleased]
 
 ### Changed
+- **Behaviour change:** Existing custom layer rules in `testledger.yml` now match whole tokens. For example, `shop` no longer matches `shopfront`. This avoids false UI and service matches in `required` and `capital`. The default service rules cover plural directories and packages such as `integrationtests`, and `Test.` recognises pytest IDs such as `test_required_argument` (#77).
 - The README's GitHub Action example uses the Marketplace action, `surkuar/testledger-action` (#53).
 - The README installs from PyPI (`pip install testledger`), shows a PyPI badge and the dashboard screenshot.
 - New look for `dashboard.html` and `memo.html`, with a Light / Dark / Auto theme switch (Auto follows the OS setting; the choice is remembered in the browser). The dashboard adds a verdict mix bar whose chips filter the table, a test count, a sticky table header and keyboard-expandable rows. The memo prints in the light theme.
 
 ### Fixed
-- Layer rules match whole tokens, so `required` and `capital` no longer cause false UI or service matches. The default `Test.` rule now recognises pytest IDs such as `test_required_argument` (#77).
 - `pr-comment` prints one line instead of an empty table when there are no write-offs (#73).
 - `pr-comment` shows cents for amounts under $100 and never prints `$-0` (#73).
 - `analyze` reports misspelled, missing or invalid CI source settings before fetching runs (#61).
