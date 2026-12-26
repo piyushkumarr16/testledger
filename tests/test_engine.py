@@ -31,6 +31,14 @@ UI = "com.acme.ui.CheckoutSeleniumTest.full_flow"
         ("checkout.e2e.spec.ts", None, Layer.UI),
         ("OrderApiTest", None, Layer.SERVICE),
         ("OrderAPITest", None, Layer.SERVICE),
+        ("com.acme.CalcTest.add", None, Layer.UNIT),
+        ("com.acme.integrationtests.CalcTest.add", None, Layer.SERVICE),
+        ("com.acme.contracttest.CalcTest.add", None, Layer.SERVICE),
+        ("test_user", "src/services/user_test.py", Layer.SERVICE),
+        ("test_user", "src/apis/user_test.py", Layer.SERVICE),
+        ("test_user", "src/integrations/user_test.py", Layer.SERVICE),
+        ("test_user", "src/contracts/user_test.py", Layer.SERVICE),
+        ("test_uid", "src/serviceable/user_test.py", Layer.UNIT),
         ("test_checkout", "src/features/cart.feature", Layer.UI),
         ("checkout", "src/test/cart.py", Layer.UNIT),
     ],
@@ -46,6 +54,10 @@ def test_classify_layer_custom_rules(cfg):
     assert classify_layer("test_web_flowing", None, cfg) == Layer.UNIT
     assert classify_layer("web", "flow", cfg) == Layer.UNKNOWN
     assert classify_layer("unit", "src/notbrowser-tests/login.py", cfg) == Layer.UNIT
+    cfg.layers.service = ["shop"]
+    assert classify_layer("shop.test_order", None, cfg) == Layer.SERVICE
+    assert classify_layer("shopfront.test_order", None, cfg) == Layer.UNIT
+    assert classify_layer("shops.test_order", None, cfg) == Layer.UNIT
 
 
 def test_same_sha_rerun_is_flake_and_books_triage(cfg):
