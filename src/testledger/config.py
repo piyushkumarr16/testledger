@@ -64,20 +64,22 @@ class Thresholds(BaseModel):
     )
 
 
+def _layer_variants(*names: str) -> list[str]:
+    """Include plural directories and lowercase Java packages such as integrationtests."""
+    return [name + suffix for name in names for suffix in ("", "s", "test", "tests")]
+
+
 class LayerRules(BaseModel):
     """Token and directory rules that map test ids or paths to pyramid layers."""
 
     unit: list[str] = Field(default_factory=lambda: ["unit", "/test/", "Test."])
-    # Include plural directories and lowercase Java packages such as integrationtests.
     service: list[str] = Field(
-        default_factory=lambda: [
-            name + suffix
-            for name in ("api", "service", "integration", "contract")
-            for suffix in ("", "s", "test", "tests")
-        ]
+        default_factory=lambda: _layer_variants("api", "service", "integration", "contract")
     )
     ui: list[str] = Field(
-        default_factory=lambda: ["ui", "e2e", "selenium", "playwright", "cucumber", "features/"]
+        default_factory=lambda: (
+            _layer_variants("ui", "e2e") + ["webui", "selenium", "playwright", "cucumber", "features/"]
+        )
     )
 
 
