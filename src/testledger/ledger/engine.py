@@ -65,7 +65,8 @@ from testledger.models import (
 )
 
 # Split punctuation, camelCase and acronym boundaries (OrderAPITest -> Order API Test).
-_LAYER_BOUNDARY = re.compile(r"[\W_]+|(?<=[a-z])(?=[A-Z])|(?<=[A-Z])(?=[A-Z][a-z])")
+# Keep plural acronyms like APIs intact while splitting APITest before Test.
+_LAYER_BOUNDARY = re.compile(r"[\W_]+|(?<=[a-z])(?=[A-Z])|(?<=[A-Z])(?=[A-Z](?!s(?![a-z]))[a-z])")
 
 
 def _layer_tokens(value: str) -> str:
